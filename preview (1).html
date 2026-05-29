@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>🚀 Missão Drone</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#0f172a;
+    color:white;
+    margin:0;
+    padding:20px;
+    text-align:center;
+}
+
+h1{
+    color:#38bdf8;
+}
+
+.card{
+    background:#1e293b;
+    max-width:700px;
+    margin:20px auto;
+    padding:20px;
+    border-radius:15px;
+}
+
+input{
+    padding:10px;
+    width:120px;
+    text-align:center;
+    font-size:18px;
+}
+
+button{
+    padding:10px 20px;
+    cursor:pointer;
+}
+
+img{
+    width:100%;
+    max-width:450px;
+    margin-top:20px;
+    display:none;
+    border-radius:10px;
+}
+
+.ok{
+    color:#22c55e;
+}
+
+.erro{
+    color:#ef4444;
+}
+
+#final{
+    display:none;
+    background:#14532d;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🚀 MISSÃO 3D - PROJETO SECRETO</h1>
+
+<p>Digite as senhas encontradas nas questões.</p>
+
+<div class="card">
+<h2>Peça 1</h2>
+<input id="senha1">
+<button onclick="liberar(1,44)">Liberar</button>
+<p id="msg1"></p>
+<img id="img1" src="peca1.png">
+</div>
+
+<div class="card">
+<h2>Peça 2</h2>
+<input id="senha2">
+<button onclick="liberar(2,36)">Liberar</button>
+<p id="msg2"></p>
+<img id="img2" src="peca2.png">
+</div>
+
+<div class="card">
+<h2>Peça 3</h2>
+<input id="senha3">
+<button onclick="liberar(3,40)">Liberar</button>
+<p id="msg3"></p>
+<img id="img3" src="peca3.png">
+</div>
+
+<div class="card">
+<h2>Peça 4</h2>
+<input id="senha4">
+<button onclick="liberar(4,192)">Liberar</button>
+<p id="msg4"></p>
+<img id="img4" src="peca4.png">
+</div>
+
+<div class="card">
+<h2>Peça 5</h2>
+<input id="senha5">
+<button onclick="liberar(5,132)">Liberar</button>
+<p id="msg5"></p>
+<img id="img5" src="peca5.png">
+</div>
+
+<div class="card">
+<h2>Peça 6</h2>
+<input id="senha6">
+<button onclick="liberar(6,112)">Liberar</button>
+<p id="msg6"></p>
+<img id="img6" src="peca6.png">
+</div>
+
+<div id="final" class="card">
+
+<h2>🎉 Parabéns!</h2>
+
+<p>Todas as peças foram desbloqueadas.</p>
+
+<p><b>Qual objeto tecnológico está sendo montado?</b></p>
+
+<input id="resposta" style="width:250px">
+
+<br><br>
+
+<button onclick="verificarObjeto()">
+Responder
+</button>
+
+<p id="resultado"></p>
+
+</div>
+
+<script>
+
+let desbloqueadas = 0;
+
+function liberar(numero,senha){
+
+let valor =
+document.getElementById("senha"+numero).value;
+
+if(valor == senha){
+
+let img =
+document.getElementById("img"+numero);
+
+if(img.style.display != "block"){
+
+img.style.display = "block";
+
+desbloqueadas++;
+
+}
+
+document.getElementById("msg"+numero)
+.innerHTML = "✅ Peça desbloqueada!";
+
+document.getElementById("msg"+numero)
+.className = "ok";
+
+}else{
+
+document.getElementById("msg"+numero)
+.innerHTML = "❌ Senha incorreta.";
+
+document.getElementById("msg"+numero)
+.className = "erro";
+
+}
+
+if(desbloqueadas >= 6){
+
+document.getElementById("final")
+.style.display = "block";
+
+}
+
+}
+
+function verificarObjeto(){
+
+let resposta =
+document.getElementById("resposta")
+.value
+.toLowerCase()
+.trim();
+
+if(
+resposta == "drone" ||
+resposta == "um drone"
+){
+
+document.getElementById("resultado")
+.innerHTML =
+"🚀 Correto! O objeto montado é um DRONE.";
+
+}else{
+
+document.getElementById("resultado")
+.innerHTML =
+"❌ Tente novamente.";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
